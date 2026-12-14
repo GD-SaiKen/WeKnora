@@ -9,9 +9,9 @@ import (
 
 // SessionExchangeRequest is the JSON body for integration session exchange.
 type SessionExchangeRequest struct {
-	Subject      string `json:"subject"`
-	AIHubUserID  string `json:"ai_hub_user_id"`
-	UserID       string `json:"user_id"`
+	Subject     string `json:"subject"`
+	AIHubUserID string `json:"ai_hub_user_id"`
+	UserID      string `json:"user_id"`
 }
 
 // UserReader loads WeKnora users by primary key.

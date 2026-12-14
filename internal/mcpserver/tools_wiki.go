@@ -92,7 +92,7 @@ func withOutputInData(res *types.ToolResult) *types.ToolResult {
 }
 
 func (s *Server) handleWikiSearch(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}
@@ -131,7 +131,7 @@ func (s *Server) handleWikiSearch(ctx context.Context, req mcp.CallToolRequest) 
 }
 
 func (s *Server) handleWikiReadPage(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}
@@ -156,7 +156,7 @@ func (s *Server) handleWikiReadPage(ctx context.Context, req mcp.CallToolRequest
 }
 
 func (s *Server) handleWikiIndex(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}

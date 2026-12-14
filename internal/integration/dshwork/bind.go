@@ -33,9 +33,9 @@ type issuedBindCode struct {
 }
 
 var (
-	bindMu          sync.Mutex
-	pendingByToken  = map[string]pendingBind{}
-	codesByHash     = map[string]issuedBindCode{}
+	bindMu         sync.Mutex
+	pendingByToken = map[string]pendingBind{}
+	codesByHash    = map[string]issuedBindCode{}
 )
 
 func resetBindStoreForTest() {

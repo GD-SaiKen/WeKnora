@@ -42,9 +42,9 @@ func SharedMCPAuth(svc interfaces.SharedMCPService, tenantSvc interfaces.TenantS
 			return
 		}
 		scope := types.MCPEndpointScope(&types.MCPEndpoint{
-			TenantID:           call.TenantID,
+			TenantID:         call.TenantID,
 			KnowledgeBaseIDs: types.StringArray(call.KnowledgeBaseIDs),
-			Tools:              types.StringArray(call.Tools),
+			Tools:            types.StringArray(call.Tools),
 		})
 		applyAuthSession(c, authSession{
 			User:        call.User,

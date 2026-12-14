@@ -22,12 +22,15 @@ func persistedTestUser(t *testing.T, tenantID uint64, email, password string) *t
 	t.Helper()
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.MinCost)
 	require.NoError(t, err)
+	// 迁移 000136 给 password_login_enabled 设了 DEFAULT true，库里存量用户都可
+	// 密码登录；这里直接构造结构体，零值 false 会被登录门禁判成"请使用企业登录"。
 	return &types.User{
-		ID:           "user-1",
-		TenantID:     tenantID,
-		Email:        email,
-		IsActive:     true,
-		PasswordHash: string(hash),
+		ID:                   "user-1",
+		TenantID:             tenantID,
+		Email:                email,
+		IsActive:             true,
+		PasswordHash:         string(hash),
+		PasswordLoginEnabled: true,
 	}
 }
 

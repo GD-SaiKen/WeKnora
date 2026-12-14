@@ -26,9 +26,9 @@ func NewClient(baseURL string) *Client {
 }
 
 type pageResponse struct {
-	Items      []Entry  `json:"items"`
-	HasMore    bool     `json:"has_more"`
-	NextCursor *string  `json:"next_cursor"`
+	Items      []Entry `json:"items"`
+	HasMore    bool    `json:"has_more"`
+	NextCursor *string `json:"next_cursor"`
 }
 
 // AllPages returns every entry by following cursors until has_more is false.

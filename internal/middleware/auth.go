@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/sharedmcp"
 	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/Tencent/WeKnora/internal/sharedmcp"
 	"github.com/Tencent/WeKnora/internal/types"
 	"github.com/Tencent/WeKnora/internal/types/interfaces"
 	"github.com/gin-gonic/gin"
@@ -55,10 +55,10 @@ var noAuthAPI = map[string][]string{
 	// MCP OAuth provider redirect: the third-party authorization server
 	// redirects the browser here without a WeKnora bearer token. The request
 	// is authenticated by the opaque, single-use `state` parameter instead.
-	"/api/v1/mcp-oauth/callback":        {"GET"},
-	"/api/v1/oauth/mcp/register":        {"POST"},
-	"/api/v1/oauth/mcp/token":           {"POST"},
-	"/api/v1/auth/refresh":       {"POST"},
+	"/api/v1/mcp-oauth/callback":      {"GET"},
+	"/api/v1/oauth/mcp/register":      {"POST"},
+	"/api/v1/oauth/mcp/token":         {"POST"},
+	"/api/v1/auth/refresh":            {"POST"},
 	"/api/v1/integrations/dsh-work/*": {"GET", "POST"},
 	// IM platforms (Feishu, Slack, etc.) commonly issue a HEAD request
 	// before GET to validate Content-Type / Content-Length when rendering

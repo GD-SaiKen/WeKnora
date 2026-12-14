@@ -147,6 +147,22 @@ func endpointFromContext(ctx context.Context) (*types.MCPEndpoint, error) {
 	return ep, nil
 }
 
+// endpointForRequest resolves the endpoint for a tool handler.
+//
+// 统一 /mcp 入口下没有 MCPEndpoint（鉴权中间件只放 SharedMCPContextKey 与
+// APIKeyScope），此时用共享调用合成一个等价 endpoint —— 与 handleAsk 里既有的
+// 做法一致，否则所有需要 endpoint 的工具在共享入口都会返回 unauthorized。
+func endpointForRequest(ctx context.Context) (*types.MCPEndpoint, error) {
+	ep, err := endpointFromContext(ctx)
+	if err == nil {
+		return ep, nil
+	}
+	if call, ok := types.SharedMCPCallFromContext(ctx); ok {
+		return sharedMCPAsEndpoint(call), nil
+	}
+	return nil, err
+}
+
 // filterTools hides catalog entries the endpoint did not enable.
 func (s *Server) filterTools(ctx context.Context, all []mcp.Tool) []mcp.Tool {
 	if call, ok := types.SharedMCPCallFromContext(ctx); ok {

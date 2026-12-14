@@ -53,7 +53,7 @@ func manualStatus(publish bool) string {
 }
 
 func (s *Server) handleAddDocument(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}
@@ -108,7 +108,7 @@ func (s *Server) handleAddDocument(ctx context.Context, req mcp.CallToolRequest)
 }
 
 func (s *Server) handleUpdateDocument(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}
@@ -148,7 +148,7 @@ func (s *Server) handleUpdateDocument(ctx context.Context, req mcp.CallToolReque
 }
 
 func (s *Server) handleDeleteDocument(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}

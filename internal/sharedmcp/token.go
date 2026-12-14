@@ -9,11 +9,11 @@ import (
 )
 
 const (
-	AccessAudience      = "weknora-mcp"
-	AccessTokenType     = "mcp_access"
-	RefreshTokenType    = "mcp_refresh"
-	AccessTokenLifetime = time.Hour
-	RefreshTokenLifetime = 30 * 24 * time.Hour
+	AccessAudience        = "weknora-mcp"
+	AccessTokenType       = "mcp_access"
+	RefreshTokenType      = "mcp_refresh"
+	AccessTokenLifetime   = time.Hour
+	RefreshTokenLifetime  = 30 * 24 * time.Hour
 	GrantAbsoluteLifetime = 90 * 24 * time.Hour
 )
 

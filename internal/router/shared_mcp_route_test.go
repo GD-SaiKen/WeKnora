@@ -25,6 +25,16 @@ func (stubSharedMCPService) ResolveAccessToken(context.Context, string, time.Tim
 	return nil, errors.New("invalid token")
 }
 
+// newProxiedRequest 模拟生产链路：TLS 在反向代理处终止，应用侧只看到
+// X-Forwarded-Proto: https。共享 MCP 元数据里的绝对 URL（issuer、resource、
+// authorization_servers）都按这个头推导，所以断言 https 的用例必须带上它。
+func newProxiedRequest(method, target, body string) *http.Request {
+	req := httptest.NewRequest(method, target, strings.NewReader(body))
+	req.Host = "kb.example"
+	req.Header.Set("X-Forwarded-Proto", "https")
+	return req
+}
+
 func TestSharedMCPUnauthorizedAdvertisesMetadata(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	r := gin.New()
@@ -32,8 +42,7 @@ func TestSharedMCPUnauthorizedAdvertisesMetadata(t *testing.T) {
 	srv := mcpserver.NewServer(nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 	RegisterSharedMCPRoutes(r, oauth, srv, stubSharedMCPService{}, nil)
 
-	req := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(`{}`))
-	req.Host = "kb.example"
+	req := newProxiedRequest(http.MethodPost, "/mcp", `{}`)
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
 	if rec.Code != http.StatusUnauthorized {
@@ -53,8 +62,7 @@ func TestSharedMCPWellKnownMetadata(t *testing.T) {
 	srv := mcpserver.NewServer(nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 	RegisterSharedMCPRoutes(r, oauth, srv, stubSharedMCPService{}, nil)
 
-	req := httptest.NewRequest(http.MethodGet, "/.well-known/oauth-protected-resource", nil)
-	req.Host = "kb.example"
+	req := newProxiedRequest(http.MethodGet, "/.well-known/oauth-protected-resource", "")
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
@@ -72,8 +80,7 @@ func TestSharedMCPWellKnownMetadata(t *testing.T) {
 		t.Fatalf("resource %v", pr["resource"])
 	}
 
-	req = httptest.NewRequest(http.MethodGet, "/.well-known/oauth-authorization-server", nil)
-	req.Host = "kb.example"
+	req = newProxiedRequest(http.MethodGet, "/.well-known/oauth-authorization-server", "")
 	rec = httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
 	var as map[string]any

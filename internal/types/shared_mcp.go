@@ -78,16 +78,16 @@ func (SharedMCPAuthCode) TableName() string { return "shared_mcp_auth_codes" }
 
 // SharedMCPGrant stores refresh-token state for a user/client/tenant triple.
 type SharedMCPGrant struct {
-	ID                 string     `json:"id"                   gorm:"type:varchar(36);primaryKey"`
-	ClientID           string     `json:"client_id"            gorm:"type:varchar(36);not null;index"`
-	UserID             string     `json:"user_id"                gorm:"type:varchar(36);not null;index"`
-	TenantID           uint64     `json:"tenant_id"              gorm:"not null;index"`
-	RefreshTokenHash   string     `json:"-"                      gorm:"type:varchar(64);not null;default:'';index"`
-	RefreshExpiresAt   time.Time  `json:"refresh_expires_at"     gorm:"not null"`
-	AbsoluteExpiresAt  time.Time  `json:"absolute_expires_at"    gorm:"not null"`
-	RevokedAt          *time.Time `json:"revoked_at,omitempty"`
-	CreatedAt          time.Time  `json:"created_at"`
-	UpdatedAt          time.Time  `json:"updated_at"`
+	ID                string     `json:"id"                   gorm:"type:varchar(36);primaryKey"`
+	ClientID          string     `json:"client_id"            gorm:"type:varchar(36);not null;index"`
+	UserID            string     `json:"user_id"                gorm:"type:varchar(36);not null;index"`
+	TenantID          uint64     `json:"tenant_id"              gorm:"not null;index"`
+	RefreshTokenHash  string     `json:"-"                      gorm:"type:varchar(64);not null;default:'';index"`
+	RefreshExpiresAt  time.Time  `json:"refresh_expires_at"     gorm:"not null"`
+	AbsoluteExpiresAt time.Time  `json:"absolute_expires_at"    gorm:"not null"`
+	RevokedAt         *time.Time `json:"revoked_at,omitempty"`
+	CreatedAt         time.Time  `json:"created_at"`
+	UpdatedAt         time.Time  `json:"updated_at"`
 }
 
 // TableName returns the storage table.

@@ -224,12 +224,12 @@ const (
 	AuthSourceAPIDirectHeader = "api_direct_header"
 	AuthSourceAPISignedToken  = "api_signed_token"
 	// User-issued bearer tokens on the fixed /mcp surface (SharedMCPAuth).
-	AuthSourceAPIKey = "shared_mcp_access"
-	AuthSourceEmbed           = "embed"
-	AuthSourceIM              = "im"
-	AuthSourceMCPEndpoint     = "mcp_endpoint"
-	AuthSourceInternal        = "internal"
-	AuthSourceUnknown         = "unknown"
+	AuthSourceAPIKey      = "shared_mcp_access"
+	AuthSourceEmbed       = "embed"
+	AuthSourceIM          = "im"
+	AuthSourceMCPEndpoint = "mcp_endpoint"
+	AuthSourceInternal    = "internal"
+	AuthSourceUnknown     = "unknown"
 )
 
 // WithPrincipalAuthSource records how the request's principal was verified.
