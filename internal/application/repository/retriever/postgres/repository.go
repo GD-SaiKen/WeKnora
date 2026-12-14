@@ -800,9 +800,11 @@ func generatedQuestionExclusionClause(kbIDs []string) clause.Expression {
 		placeholders[i] = "?"
 		vars[i] = id
 	}
+	// ParadeDB 对展开后的 NOT/OR + substr 无法规划；BooleanTest 保留
+	// 原 WHERE 的真假/NULL 过滤语义，并避免不支持的过滤下推形状。
 	return clause.Expr{
 		SQL: fmt.Sprintf(
-			"NOT (knowledge_base_id IN (%s) AND %s)",
+			"(NOT (knowledge_base_id IN (%s) AND %s)) IS TRUE",
 			strings.Join(placeholders, ", "),
 			types.GeneratedQuestionRowPredicate(""),
 		),
