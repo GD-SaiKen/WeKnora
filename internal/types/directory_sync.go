@@ -25,15 +25,15 @@ func (UserEmailAlias) TableName() string { return "user_email_aliases" }
 
 // DirectorySyncRun records one directory synchronization attempt.
 type DirectorySyncRun struct {
-	ID                 string     `gorm:"column:id;primaryKey"`
-	Status             string     `gorm:"column:status"`
-	FullSync           bool       `gorm:"column:full_sync"`
-	Cursor             string     `gorm:"column:cursor"`
-	SynchronizedUsers  int        `gorm:"column:synchronized_users"`
-	Error              string     `gorm:"column:error"`
-	FailuresJSON       string     `gorm:"column:failures"`
-	StartedAt          time.Time  `gorm:"column:started_at"`
-	FinishedAt         *time.Time `gorm:"column:finished_at"`
+	ID                string     `gorm:"column:id;primaryKey"`
+	Status            string     `gorm:"column:status"`
+	FullSync          bool       `gorm:"column:full_sync"`
+	Cursor            string     `gorm:"column:cursor"`
+	SynchronizedUsers int        `gorm:"column:synchronized_users"`
+	Error             string     `gorm:"column:error"`
+	FailuresJSON      string     `gorm:"column:failures"`
+	StartedAt         time.Time  `gorm:"column:started_at"`
+	FinishedAt        *time.Time `gorm:"column:finished_at"`
 }
 
 func (DirectorySyncRun) TableName() string { return "directory_sync_runs" }

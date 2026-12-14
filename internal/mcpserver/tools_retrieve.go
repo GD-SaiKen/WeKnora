@@ -137,7 +137,7 @@ func summarizeKnowledgeBase(kb *types.KnowledgeBase) knowledgeBaseSummary {
 }
 
 func (s *Server) handleListKnowledgeBases(ctx context.Context, _ mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}
@@ -153,7 +153,7 @@ func (s *Server) handleListKnowledgeBases(ctx context.Context, _ mcp.CallToolReq
 }
 
 func (s *Server) handleSearchKnowledge(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}
@@ -214,7 +214,7 @@ func (s *Server) runSearchKnowledgeWithFilter(
 }
 
 func (s *Server) handleGrepChunks(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}
@@ -305,7 +305,7 @@ func summarizeKnowledge(k *types.Knowledge) documentSummary {
 }
 
 func (s *Server) handleListDocuments(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}
@@ -358,7 +358,7 @@ func (s *Server) handleListDocuments(ctx context.Context, req mcp.CallToolReques
 }
 
 func (s *Server) handleReadDocument(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	ep, err := endpointFromContext(ctx)
+	ep, err := endpointForRequest(ctx)
 	if err != nil {
 		return mcp.NewToolResultError("unauthorized"), nil
 	}

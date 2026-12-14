@@ -140,21 +140,8 @@ func TestSharedMCPRateLimitIsPerUser(t *testing.T) {
 	callB.User = &types.User{ID: "user-b"}
 	callB.RateLimitPerMinute = 1
 
-	srv := NewServer(nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
-	rA := gin.New()
-	rA.POST("/mcp", func(c *gin.Context) {
-		ctx := context.WithValue(c.Request.Context(), types.SharedMCPContextKey, callA)
-		ctx = context.WithValue(ctx, types.TenantIDContextKey, callA.TenantID)
-		c.Request = c.Request.WithContext(ctx)
-		c.Next()
-	}, gin.WrapH(srv.Handler()))
-	rB := gin.New()
-	rB.POST("/mcp", func(c *gin.Context) {
-		ctx := context.WithValue(c.Request.Context(), types.SharedMCPContextKey, callB)
-		ctx = context.WithValue(ctx, types.TenantIDContextKey, callB.TenantID)
-		c.Request = c.Request.WithContext(ctx)
-		c.Next()
-	}, gin.WrapH(srv.Handler()))
+	rA := newTestSharedEngine(t, callA, nil)
+	rB := newTestSharedEngine(t, callB, nil)
 
 	callRead := func(r *gin.Engine) string {
 		resp := rpcAt(t, r, "/mcp", "tools/call", map[string]any{

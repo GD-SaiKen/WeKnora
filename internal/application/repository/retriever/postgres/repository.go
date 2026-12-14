@@ -800,11 +800,21 @@ func generatedQuestionExclusionClause(kbIDs []string) clause.Expression {
 		placeholders[i] = "?"
 		vars[i] = id
 	}
+	// ParadeDB can reject score-ordered BM25 queries with column comparisons
+	// in the filter. Use a prefix test for generated-question source IDs.
+	//
+	// The prefix is built with concat(), not the || operator: inside a BM25
+	// query ParadeDB parses || as its own "match any" operator, so
+	// `chunk_id || '-'` produced "Unsupported query shape (SQLSTATE XX000)"
+	// and took the whole keyword channel down with it.
+	// 本地边界保护：保留原 WHERE 对 UNKNOWN 的排除，避免 BM25
+	// 下推 NOT 时把 NULL 行当成普通命中；生成问题前缀逻辑保持官方实现。
 	return clause.Expr{
 		SQL: fmt.Sprintf(
-			"NOT (knowledge_base_id IN (%s) AND %s)",
+			"(NOT (knowledge_base_id IN (%s) AND source_type = %d AND chunk_id <> '' "+
+				"AND starts_with(source_id, concat(chunk_id, '-')))) IS TRUE",
 			strings.Join(placeholders, ", "),
-			types.GeneratedQuestionRowPredicate(""),
+			types.ChunkSourceType,
 		),
 		Vars: vars,
 	}

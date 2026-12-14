@@ -25,8 +25,8 @@ func NewSharedMCPOAuthHandler(svc interfaces.SharedMCPService) *SharedMCPOAuthHa
 func (h *SharedMCPOAuthHandler) ProtectedResourceMetadata(c *gin.Context) {
 	origin := sharedmcp.RequestOrigin(c.Request)
 	c.JSON(http.StatusOK, gin.H{
-		"resource":                origin + "/mcp",
-		"authorization_servers":   []string{origin},
+		"resource":                 origin + "/mcp",
+		"authorization_servers":    []string{origin},
 		"bearer_methods_supported": []string{"header"},
 	})
 }
@@ -40,7 +40,7 @@ func (h *SharedMCPOAuthHandler) AuthorizationServerMetadata(c *gin.Context) {
 		"token_endpoint":                        origin + "/api/v1/oauth/mcp/token",
 		"registration_endpoint":                 origin + "/api/v1/oauth/mcp/register",
 		"response_types_supported":              []string{"code"},
-		"grant_types_supported":                   []string{"authorization_code", "refresh_token"},
+		"grant_types_supported":                 []string{"authorization_code", "refresh_token"},
 		"code_challenge_methods_supported":      []string{"S256"},
 		"token_endpoint_auth_methods_supported": []string{"none"},
 	})
@@ -110,7 +110,7 @@ func (h *SharedMCPOAuthHandler) AuthorizeConfirm(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"data": gin.H{
-			"code":          code,
+			"code":         code,
 			"redirect_uri": req.RedirectURI,
 		},
 	})
